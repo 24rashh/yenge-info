@@ -3,128 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yenge: alle Befehle</title>
+<title>yenge_61: alle Befehle</title>
 <meta name="description" content="Alle Befehle von Yenge, dem Chat-Bot im Twitch-Kanal yildrex_61.">
 <style>
   :root {
-    --bg: #17121a; --chat: #211a25; --line: #3a2e40; --text: #f3edf2; --muted: #b3a5b2;
-    --bordeaux: #a3264f; --blau: #7cc8ee; --rosa: #f59ab8;
+    --bg: #0e0e10; --panel: #18181b; --feld: #26262c; --line: #35353b;
+    --text: #efeff1; --muted: #adadb8; --lila: #9147ff; --lila-hell: #bf94ff; --pink: #ff7ab8;
     color-scheme: dark;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 "Segoe UI", system-ui, sans-serif; }
-  main, header, footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  header { padding-top: 56px; padding-bottom: 28px; }
-  h1 { font-size: clamp(2.4rem, 9vw, 4rem); line-height: 1; margin: 0 0 14px; letter-spacing: -.03em; text-wrap: balance; }
-  h1 span { color: var(--rosa); }
-  header p { margin: 0; max-width: 54ch; color: var(--muted); }
-  h2 { font-size: 1.35rem; margin: 44px 0 4px; }
-  .hint { margin: 0 0 14px; color: var(--muted); }
-  .cmd { padding: 18px 0; border-top: 1px solid var(--line); }
-  .cmd p { margin: 8px 0 12px; }
-  button { font: 600 1rem/1.3 Consolas, ui-monospace, monospace; color: var(--blau); background: none; border: 0; padding: 4px 0; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
-  button:hover { text-decoration: underline; text-underline-offset: 4px; }
-  button:focus-visible, a:focus-visible { outline: 2px solid var(--blau); outline-offset: 4px; border-radius: 3px; }
-  .chat { background: var(--chat); border-radius: 8px; padding: 10px 14px; font-size: .95rem; overflow-wrap: anywhere; }
-  .chat div + div { margin-top: 4px; }
-  .chat b { color: var(--blau); } .chat .y { color: var(--rosa); }
-  footer { background: none; margin-top: 48px; padding-top: 20px; padding-bottom: 56px; border-top: 4px solid var(--bordeaux); color: var(--muted); }
-  a { color: var(--blau); }
-  #status { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 8px 16px; border-radius: 6px; opacity: 0; transition: opacity .15s; pointer-events: none; }
-  #status.an { opacity: 1; }
-  @media (prefers-reduced-motion: reduce) { #status { transition: none; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 Inter, "Helvetica Neue", "Segoe UI", Arial, sans-serif; }
+  .breit { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--lila-hell); }
+  a:focus-visible { outline: 2px solid var(--lila-hell); outline-offset: 3px; border-radius: 4px; }
+
+  /* Kanal-Kopf */
+  .banner { height: 120px; background: var(--lila); overflow: hidden; }
+  .banner div { font-size: 120px; line-height: 120px; font-weight: 900; letter-spacing: -.05em; white-space: nowrap; color: #a568ff; text-align: center; }
+  .kanal { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 8px; }
+  .avatar { width: 80px; height: 80px; margin-top: -48px; border-radius: 50%; border: 3px solid var(--bg); outline: 3px solid var(--lila); background: var(--feld); display: grid; place-items: center; font-size: 38px; }
+  .name { flex: 1 1 220px; }
+  h1 { font-size: 1.6rem; line-height: 1.2; margin: 0; }
+  .name p { margin: 2px 0 0; color: var(--muted); }
+  .knopf { background: var(--lila); color: #fff; text-decoration: none; font-weight: 600; padding: 7px 14px; border-radius: 999px; }
+  .knopf:hover { background: #772ce8; }
+  .intro { color: var(--muted); max-width: 62ch; }
+
+  /* Befehle */
+  h2 { font-size: 1.25rem; margin: 36px 0 12px; }
+  .liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 12px; }
+  .cmd, .info { background: var(--panel); border-radius: 8px; padding: 16px; }
+  .cmd { display: flex; flex-direction: column; }
+  h3 { margin: 0; font: 700 1.05rem/1.35 Consolas, ui-monospace, monospace; color: var(--lila-hell); overflow-wrap: anywhere; }
+  .cmd p { margin: 6px 0 14px; }
+  .cmd p:last-child { margin-bottom: 0; }
+  .info { margin-bottom: 12px; border-left: 4px solid var(--lila); }
+  .info p { margin: 0; max-width: 90ch; }
+  .info p + p { margin-top: 12px; }
+
+  /* Beispiele im Stream-Chat */
+  .chat { margin-top: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: .9rem; overflow-wrap: anywhere; }
+  .chat div { padding: 3px 0; }
+  .chat b { color: #5cb3ff; } .chat .y { color: var(--pink); }
+  .tag { display: inline-block; background: var(--lila); color: #fff; font-size: .7rem; font-weight: 700; line-height: 1; padding: 3px 5px; border-radius: 3px; margin-right: 5px; vertical-align: 1px; }
+  .at { background: var(--feld); border-radius: 3px; padding: 1px 4px; }
+
+  footer.breit { margin-top: 36px; border-top: 1px solid var(--line); color: var(--muted); }
+  footer p { max-width: 72ch; margin: 20px 0 40px; }
+  footer strong { color: var(--text); }
 </style>
 </head>
 <body>
 <header>
-  <h1>Frag <span>Yenge</span></h1>
-  <p>Yenge (<strong>yenge_61</strong>) ist der Chat-Bot im Twitch-Kanal <a href="https://www.twitch.tv/yildrex_61">yildrex_61</a>. Schreib die Befehle einfach in den Chat. Ein Klick auf einen Befehl kopiert ihn. Die Antworten hier sind Beispiele.</p>
+  <div class="banner" aria-hidden="true"><div>slayyy slayyy slayyy</div></div>
+  <div class="breit">
+    <div class="kanal">
+      <div class="avatar" aria-hidden="true">💅</div>
+      <div class="name">
+        <h1>yenge_61</h1>
+        <p>Chat-Bot im Kanal yildrex_61</p>
+      </div>
+      <a class="knopf" href="https://www.twitch.tv/yildrex_61">Zum Kanal</a>
+    </div>
+    <p class="intro">Hier steht alles, was Yenge kann. Schreib die Befehle einfach in den Chat. Die Antworten sind Beispiele.</p>
+  </div>
 </header>
 
-<main>
-  <section aria-labelledby="alle">
-    <h2 id="alle">Für alle</h2>
-    <p class="hint">Kann jeder im Chat benutzen.</p>
-
+<main class="breit">
+  <h2>Befehle für alle</h2>
+  <div class="liste">
     <article class="cmd">
-      <button type="button" data-copy="!gebet ">!gebet &lt;Stadt&gt;, &lt;Land&gt;</button>
+      <h3>!gebet &lt;Stadt&gt;, &lt;Land&gt;</h3>
       <p>Zeigt, wie lange es noch bis zum nächsten Gebet ist. Ohne Land sucht Yenge in Deutschland. Die Zeiten können um ein paar Minuten abweichen.</p>
-      <div class="chat"><div><b>du:</b> !gebet Trabzon, Turkey</div><div><b class="y">yenge_61:</b> @du 1h 12min bis zum nächsten Gebet (Asr) in Trabzon verbleibend!</div></div>
+      <div class="chat"><div><b>du</b>: !gebet Trabzon, Turkey</div><div><span class="tag">BOT</span><b class="y">yenge_61</b>: <span class="at">@du</span> 1h 12min bis zum nächsten Gebet (Asr) in Trabzon verbleibend!</div></div>
     </article>
-
     <article class="cmd">
-      <button type="button" data-copy="!persona @">!persona @user</button>
+      <h3>!persona @user</h3>
       <p>Zeigt, was Yenge sich aus dem Chat über jemanden gemerkt hat.</p>
-      <div class="chat"><div><b>du:</b> !persona @user</div><div><b class="y">yenge_61:</b> @du Persönlichkeit von @user: Trinkt vermutlich gerne Çay, schreibt oft „slay“ und ist Fan von Trabzonspor.</div></div>
+      <div class="chat"><div><b>du</b>: !persona <span class="at">@user</span></div><div><span class="tag">BOT</span><b class="y">yenge_61</b>: <span class="at">@du</span> Persönlichkeit von <span class="at">@user</span>: Trinkt vermutlich gerne Çay, schreibt oft „slay“ und ist Fan von Trabzonspor.</div></div>
     </article>
-
     <article class="cmd">
-      <button type="button" data-copy="!yenge">!yenge</button>
+      <h3>!yenge</h3>
       <p>Schickt den Link zu dieser Seite in den Chat.</p>
     </article>
-  </section>
+  </div>
 
-  <section aria-labelledby="vip">
-    <h2 id="vip">Nur für Yenges VIPs</h2>
-    <p class="hint">Das ist Yenges eigene Liste, nicht die VIPs von Twitch.</p>
-
+  <h2>Befehle für Yenge-VIPs</h2>
+  <div class="info">
+    <p><strong>Warum darf das nicht jeder?</strong> Hinter diesen Befehlen steckt meistens eine KI, und die hat ein Limit (Tokens). Würde der ganze Chat sie benutzen, wäre Yenge nach kurzer Zeit stumm. Und eine stumme Yenge will keiner, außer vielleicht unc.</p>
+    <p><strong>Wie werde ich Yenge-VIP?</strong> Wenn du slayyy genug bist 💅 (ne Spaß, frag <strong>24rashh</strong>, er entscheidet). Mit den VIPs von Twitch hat das nichts zu tun.</p>
+  </div>
+  <div class="liste">
     <article class="cmd">
-      <button type="button" data-copy="@yenge_61 ">@yenge_61 &lt;Nachricht&gt;</button>
-      <p>Yenge antwortet dir, auf Deutsch, Türkisch oder Englisch. Wer nicht auf der Liste steht, bekommt nur einen frechen Spruch.</p>
-      <div class="chat"><div><b>du:</b> @yenge_61 unc kocht gerade</div><div><b class="y">yenge_61:</b> @du oh gott, soll ich direkt die Feuerwehr rufen oder brennt es schon?</div></div>
+      <h3>@yenge_61 &lt;Nachricht&gt;</h3>
+      <p>Yenge antwortet dir, auf Deutsch, Türkisch oder Englisch. Wer kein Yenge-VIP ist, bekommt nur einen frechen Spruch.</p>
+      <div class="chat"><div><b>du</b>: <span class="at">@yenge_61</span> unc kocht gerade</div><div><span class="tag">BOT</span><b class="y">yenge_61</b>: <span class="at">@du</span> oh gott, soll ich direkt die Feuerwehr rufen oder brennt es schon?</div></div>
     </article>
-
     <article class="cmd">
-      <button type="button" data-copy="!ki ">!ki &lt;Frage&gt;</button>
+      <h3>!ki &lt;Frage&gt;</h3>
       <p>Eine sachliche Antwort von der KI, ganz ohne Yenges Kommentare. Sie kann sich irren und kennt keine aktuellen Nachrichten.</p>
-      <div class="chat"><div><b>du:</b> !ki Sind die Alpen in Japan?</div><div><b class="y">yenge_61:</b> @du Nein, die Alpen liegen in Europa.</div></div>
+      <div class="chat"><div><b>du</b>: !ki Sind die Alpen in Japan?</div><div><span class="tag">BOT</span><b class="y">yenge_61</b>: <span class="at">@du</span> Nein, die Alpen liegen in Europa.</div></div>
     </article>
-
     <article class="cmd">
-      <button type="button" data-copy="!roast @">!roast @user</button>
+      <h3>!ship @user1 @user2</h3>
+      <p>Sagt in Prozent, wie gut zwei Leute zusammenpassen. Mit nur einem Namen shippt Yenge dich mit dieser Person.</p>
+      <div class="chat"><div><b>du</b>: !ship <span class="at">@user1</span> <span class="at">@user2</span></div><div><span class="tag">BOT</span><b class="y">yenge_61</b>: 💘 <span class="at">@user1</span> + <span class="at">@user2</span> = 78% | Beide trinken zu viel Çay und lästern über unc, das hält ewig.</div></div>
+    </article>
+    <article class="cmd">
+      <h3>!meinung @user &lt;Thema&gt;</h3>
+      <p>Schaut nach, was Yenge über jemanden zu einem Thema weiß.</p>
+      <div class="chat"><div><b>du</b>: !meinung <span class="at">@user</span> Tee</div><div><span class="tag">BOT</span><b class="y">yenge_61</b>: <span class="at">@du</span> Zu <span class="at">@user</span> &amp; 'Tee': Ohne Çay geht da gar nichts, frag erst gar nicht nach Kaffee.</div></div>
+    </article>
+    <article class="cmd">
+      <h3>!roast @user</h3>
       <p>Yenge roastet jemanden. Ist nur Spaß.</p>
     </article>
-
     <article class="cmd">
-      <button type="button" data-copy="!ship @">!ship @user1 @user2</button>
-      <p>Sagt in Prozent, wie gut zwei Leute zusammenpassen. Mit nur einem Namen shippt Yenge dich mit dieser Person.</p>
-      <div class="chat"><div><b>du:</b> !ship @user1 @user2</div><div><b class="y">yenge_61:</b> 💘 @user1 + @user2 = 78% | Beide trinken zu viel Çay und lästern über unc, das hält ewig.</div></div>
+      <h3>!zitat</h3>
+      <p>Holt ein zufälliges altes Zitat aus dem Chat. Mit <strong>!zitat @user</strong> kommt es von einer bestimmten Person.</p>
     </article>
-
-    <article class="cmd">
-      <button type="button" data-copy="!zitat">!zitat</button>
-      <p>Holt ein zufälliges altes Zitat aus dem Chat. Mit <code>!zitat @user</code> kommt es von einer bestimmten Person.</p>
-    </article>
-
-    <article class="cmd">
-      <button type="button" data-copy="!meinung @">!meinung @user &lt;Thema&gt;</button>
-      <p>Schaut nach, was Yenge über jemanden zu einem Thema weiß.</p>
-      <div class="chat"><div><b>du:</b> !meinung @user Tee</div><div><b class="y">yenge_61:</b> @du Zu @user &amp; 'tee': Ohne Çay geht da gar nichts, frag erst gar nicht nach Kaffee.</div></div>
-    </article>
-  </section>
+  </div>
 </main>
 
-<footer>
-  <p>Yenge merkt sich Dinge, die du im Chat schreibst, und nutzt dafür die KI von Google. Du willst das nicht? Sag einem Mod Bescheid.</p>
+<footer class="breit">
+  <p>Yenge merkt sich Dinge, die du im Chat schreibst, und nutzt dafür die KI von Google. Du willst das nicht? Frag <strong>24rashh</strong>, er schaltet es dann für dich aus.</p>
 </footer>
-<div id="status" role="status"></div>
-
-<script>
-  const status = document.getElementById("status");
-  let timer;
-  document.querySelectorAll("button[data-copy]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copy);
-        status.textContent = "Kopiert";
-      } catch {
-        status.textContent = "Kopieren ging nicht, bitte abtippen";
-      }
-      status.classList.add("an");
-      clearTimeout(timer);
-      timer = setTimeout(() => status.classList.remove("an"), 1500);
-    });
-  });
-</script>
 </body>
 </html>
